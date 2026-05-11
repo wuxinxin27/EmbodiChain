@@ -80,6 +80,7 @@ class ShapeCfg:
             if hasattr(cfg, key):
                 attr = getattr(cfg, key)
                 if key == "visual_material" and isinstance(value, dict):
+                    from embodichain.lab.sim.material import VisualMaterialCfg
                     setattr(
                         cfg,
                         key,
@@ -110,7 +111,7 @@ class MeshCfg(ShapeCfg):
 
     compute_uv: bool = False
     """Whether to compute UV coordinates for the shape. Defaults to False.
-    
+
     If the shape already has UV coordinates, setting this to True will recompute and overwrite them.
     """
 
